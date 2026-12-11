@@ -4,7 +4,7 @@ from django.urls import path
 
 
 urlpatterns = [
-    path('index/', views.IndexTemplateView.as_view(), name='index'),
+    path('', views.IndexTemplateView.as_view(), name='index'),
     
     path('alunos/', views.AlunoListView.as_view(), name='aluno_list'),
     path('turmas/', views.TurmaListView.as_view(), name='turma_list'),
