@@ -4,6 +4,14 @@ from django.views.generic import ListView, CreateView, UpdateView, DeleteView, T
 from .models import Aluno, Turma
 from .forms import AlunoForm, TurmaForm
 
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+class AlunoCreateView(LoginRequiredMixin,CreateView):
+    template_name = "refeitorio/aluno_create.html"
+    model = Aluno
+    form_class = AlunoForm
+    success_url = reverse_lazy("aluno_list")
+
 
 class IndexTemplateView(TemplateView):
     # Retorna uma resposta HTTP com o conteúdo "Página Inicial"
